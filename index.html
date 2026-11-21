@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="color-scheme" content="light">
+<meta name="description" content="기기 안에서만 동작하는 생활 도구 4종. 설치해서 앱처럼 쓰는 내 도구함.">
+<title>내 도구함 · 생활 도구 4종</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M20 40V27a4 4 0 014-4h16a4 4 0 014 4v13'/%3E%3Cpath d='M20 40h24'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e6e8f0;
+    --shadow:0 1px 2px rgba(16,24,40,.05), 0 10px 24px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",Roboto,system-ui,sans-serif;
+    background:radial-gradient(115% 70% at 50% 0%, #e9eefc 0%, #f6f7fb 45%, #f8f9fc 100%);
+    color:var(--ink); font-size:15px; line-height:1.55;
+    min-height:100vh; min-height:100dvh;
+    padding:calc(26px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:520px; margin:0 auto}
+  header{margin:0 2px 18px}
+  h1{margin:0; font-size:23px; font-weight:800; letter-spacing:-.03em}
+  .sub{margin:6px 0 0; font-size:13.5px; color:var(--muted); letter-spacing:-.01em}
+  .list{display:flex; flex-direction:column; gap:11px}
+  .card{
+    display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit;
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:14px 14px 14px 15px; box-shadow:var(--shadow);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .card:active{transform:scale(.985); box-shadow:0 1px 2px rgba(16,24,40,.06)}
+  .ico{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+    width:56px; height:56px; border-radius:16px; overflow:hidden;
+    background:color-mix(in srgb, var(--accent) 12%, #fff);
+  }
+  .ico img{display:block; width:56px; height:56px}
+  .txt{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px}
+  .nm{font-size:16px; font-weight:800; letter-spacing:-.02em}
+  .ds{font-size:12.6px; color:var(--muted); line-height:1.45; letter-spacing:-.01em}
+  .go{flex:0 0 auto; color:#b9bfcc; font-size:24px; line-height:1; padding-right:4px}
+  .tip{
+    margin:20px 2px 0; background:#ffffffcc; border:1px solid var(--line);
+    border-radius:16px; padding:14px 15px; box-shadow:var(--shadow);
+  }
+  .tip h2{margin:0 0 8px; font-size:13.5px; font-weight:800; letter-spacing:-.01em}
+  .tip ol{margin:0; padding-left:18px; color:var(--muted); font-size:12.8px}
+  .tip li{margin:4px 0}
+  .tip b{color:#374151; font-weight:700}
+  footer{margin:18px 4px 0; text-align:center; color:#9aa1b1; font-size:11.5px; letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>내 도구함</h1>
+    <p class="sub">파일은 기기 밖으로 나가지 않아요. 각 도구는 폰 바탕화면에 앱처럼 따로 설치할 수 있습니다.</p>
+  </header>
+
+  <main class="list">
+      <a class="card" href="./pdf-image/" style="--accent:#1f6feb">
+        <span class="ico"><img src="./pdf-image/icon-192.png" alt="" width="56" height="56"></span>
+        <span class="txt">
+          <span class="nm">PDF ↔ 이미지 변환기</span>
+          <span class="ds">PDF를 이미지로, 사진을 PDF로. 서버 전송 없이 기기 안에서만 변환합니다.</span>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="./qr/" style="--accent:#0d7a5f">
+        <span class="ico"><img src="./qr/icon-192.png" alt="" width="56" height="56"></span>
+        <span class="txt">
+          <span class="nm">만료 없는 QR 생성기</span>
+          <span class="ds">링크·와이파이를 만료 없는 QR 이미지로. 인터넷에 아무것도 보내지 않습니다.</span>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="./url-cleaner/" style="--accent:#4f46e5">
+        <span class="ico"><img src="./url-cleaner/icon-192.png" alt="" width="56" height="56"></span>
+        <span class="txt">
+          <span class="nm">URL 추적 제거기</span>
+          <span class="ds">공유 링크에 붙은 추적 꼬리표를 떼어 깔끔한 주소로 바꿉니다.</span>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="./pdf-reader/" style="--accent:#2f62e0">
+        <span class="ico"><img src="./pdf-reader/icon-192.png" alt="" width="56" height="56"></span>
+        <span class="txt">
+          <span class="nm">광고 없는 PDF 리더기</span>
+          <span class="ds">광고 없이, 서버 전송 없이 기기 안에서만 PDF를 읽습니다.</span>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+  </main>
+
+  <section class="tip">
+    <h2>바탕화면에 앱으로 추가하기 (Android Chrome)</h2>
+    <ol>
+      <li>아래 도구를 눌러 엽니다.</li>
+      <li>오른쪽 위 <b>⋮</b> 메뉴 → <b>앱 설치</b> (또는 <b>홈 화면에 추가</b>)를 누릅니다.</li>
+      <li>바탕화면에 아이콘이 생기면 브라우저 주소창 없이 앱처럼 열립니다.</li>
+    </ol>
+  </section>
+
+  <footer>모든 처리는 기기 안에서만 이루어집니다 · 서버 전송 없음</footer>
+</div>
+</body>
+</html>
