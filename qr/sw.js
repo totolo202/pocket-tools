@@ -5,7 +5,7 @@ const SCOPE = self.registration.scope;
 const CORE = [
   SCOPE,
   new URL('index.html', SCOPE).href,
-  new URL('manifest.webmanifest', SCOPE).href,
+  new URL('manifest.json', SCOPE).href,
   new URL('icon-192.png', SCOPE).href,
   new URL('icon-512.png', SCOPE).href
 ];
