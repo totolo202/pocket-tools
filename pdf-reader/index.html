@@ -507,8 +507,9 @@ body[data-theme="dark"] #toast{background:rgba(232,238,245,.94); color:#10151a;}
     </div>
 
     <div class="start-note">
-      <b>안드로이드 폰에서 열기</b><br>
-      내 파일 앱에서 <code>pdf-reader.html</code>을 누르고 <b>Chrome</b> 또는 <b>삼성 인터넷</b>으로 열기를 고르면 됩니다.
+      <b>안드로이드 폰에서 쓰기</b><br>
+      홈 화면에 <b>앱 설치</b>해 두면 다른 앱에서 PDF를 <b>공유 → PDF리더기</b>로 바로 열 수 있습니다.
+      내 파일 앱에서 열 때는 <b>Chrome</b> 또는 <b>삼성 인터넷</b>으로 열기를 고르면 됩니다.
       비행기 모드에서도 똑같이 동작하고, PDF는 어디로도 업로드되지 않습니다.
     </div>
 
@@ -2066,8 +2067,66 @@ document.addEventListener('keydown', function(e){
   else if (k === '/' ){ e.preventDefault(); openSearch(); }
 });
 
+/* =========================================================
+   공유하기(share_target)로 받은 PDF 열기
+   서비스 워커가 기기 안 Cache Storage에 잠시 맡겨 둔 파일을 꺼내 바로 연다.
+   꺼낸 뒤에는 보관본을 지우고, 파일은 외부로 보내지 않는다.
+   ========================================================= */
+var SHARE_CACHE = 'pdf-reader-share';
+
+function shareKey(){
+  var link = document.querySelector('link[rel="manifest"]');
+  var base = (link && link.href) ? link.href : location.href;
+  return new URL('share-target/file', base).href;
+}
+
+function takeSharedFile(){
+  if (typeof caches === 'undefined') return Promise.resolve(null);
+  var key = shareKey();
+  return caches.open(SHARE_CACHE).then(function(cache){
+    return cache.match(key).then(function(res){
+      if (!res) return null;
+      var name = '공유받은 문서.pdf';
+      var type = res.headers.get('Content-Type') || 'application/pdf';
+      try {
+        var raw = res.headers.get('X-Share-Name');
+        if (raw) name = decodeURIComponent(raw);
+      } catch (e) {}
+      return res.blob().then(function(blob){
+        return cache.delete(key).then(function(){ return blob; });
+      }).then(function(blob){
+        if (!blob || !blob.size) return null;
+        return new File([blob], name, { type: type || 'application/pdf' });
+      });
+    });
+  }).catch(function(){ return null; });
+}
+
+function openShared(){ return takeSharedFile().then(function(file){
+  if (!file) return false;
+  openFile(file);
+  return true;
+}); }
+
+function bootShared(){
+  var shared = false;
+  try { shared = new URLSearchParams(location.search).get('shared') !== null; } catch (e) {}
+  takeSharedFile().then(function(file){
+    if (file){
+      openFile(file);
+      if (shared) toast('공유한 PDF를 열었어요.');
+    } else if (shared){
+      toast('공유한 파일을 받지 못했어요. 다시 공유해 주세요.');
+    }
+    if (shared){
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    }
+  });
+}
+
 /* 시작 */
 restorePrefs();
+bootShared();
 window.addEventListener('beforeunload', function(){
   if (state.pdf && state.pdf.destroy) { try { state.pdf.destroy(); } catch(e){} }
 });
@@ -2084,6 +2143,8 @@ window.__pdfReader = {
   applyMode: applyMode,
   runSearch: runSearch,
   setHit: setHit,
+  openShared: openShared,
+  takeSharedFile: takeSharedFile,
   buildPageText: buildPageText,
   visibleRange: visibleRange,
   assets: assets,
